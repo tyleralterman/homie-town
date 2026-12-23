@@ -1,0 +1,16 @@
+*
+!*/
+!*.mjs
+!*.js
+!*.css
+!*.html
+!*.md
+!package.json
+!package-lock.json
+!.gitignore
+!terrain/*.webp
+!terrain/*.png
+node_modules/
+dist/
+data/
+.env*
