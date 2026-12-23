@@ -27,6 +27,7 @@ function cardActor(){
 function openActorProfile(actor){
  if(actor?.privateKey)window.onViewProfile?.(actor.privateKey)
 }
+$('quickActions').onclick=()=>window.actOnResident?.(cardActor()?.privateKey)
 $('viewProfile').onclick=()=>openActorProfile(cardActor())
 function panelText(value){
  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -97,6 +98,7 @@ function details(){
  if(activityHTML!==text){$('body').innerHTML=text;activityHTML=text}
  const actor=cardActor(),button=$('viewProfile')
  button.hidden=!(actor?.privateKey&&window.onViewProfile)
+ $('quickActions').hidden=button.hidden||!window.actOnResident
  if(!button.hidden){
   const caption=room?'View profile · '+actor.name:'View profile'
   if(button.firstChild.nodeValue!==caption+' ')button.firstChild.nodeValue=caption+' '

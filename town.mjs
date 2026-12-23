@@ -139,7 +139,7 @@ export function spontaneous(s,now){
  for(const m of s.members){
   if(m.disabled||!m.profile.name||now-(m.beat||m.updated)<86400000)continue
   m.beat=now
-  const body=['danced on the Green','read a book at the gallery','went for a morning walk','stopped for tea'][Math.floor(Math.random()*4)]
+  const body=['danced on the Green','read a book on the Green','went for a stroll','stopped for tea'][Math.floor(Math.random()*4)]
   const e={id:randomUUID(),to:m.id,from:m.id,type:'life',body,at:now}
   s.events.push(e);s.version++
   if(m.prefs.life)out.push(e)

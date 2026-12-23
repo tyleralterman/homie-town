@@ -1,6 +1,6 @@
 'use strict'
 const $=id=>document.getElementById(id),main=$('screen'),topBar=$('top'),dialog=$('panel'),world=$('live'),art=$('art')
-let data,me,people,route='',sound=localStorage.htSound!=='off',ctx,timer,pending=false,studio,dirty=false
+let data,me,people,route='',sound=localStorage.htSound!=='off',ctx,timer,pending=false,studio
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const attr=(a,b)=>a===b?' selected':''
@@ -216,6 +216,12 @@ let desired=null,scenery='lanterns'
 function townReady(){
  const w=world.contentWindow
  if(!w.castReady)return
+ w.actOnResident=id=>{
+  const p=by(id)
+  if(!p)return
+  if(p===me)return show('My avatar',btn('meetList','Meet someone','primary')+editBtn('avatar','Edit avatar')+btn('door','My house','',p.id))
+  show(esc(p.name),reason(p)+'<div class="row">'+btn('meet','Go say hi','primary',id)+btn('gift','🎁 Gift','',id)+btn('prank','🎉 Prank','',id)+talk(p)+'</div>')
+ }
  w.onDoor=id=>{if(by(id))house(id);else venue(id)}
  w.onViewProfile=id=>go('person/'+id)
  w.sceneEnded=()=>{$('scene').innerHTML=''}

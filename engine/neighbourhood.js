@@ -130,9 +130,9 @@ function playScene(time){
  const dt=reduced?4:time-s.start
  for(const [i,c] of [s.a,s.b].entries()){
   if(!c)continue
-  const f=curve(dt/2),dx=!s.b?0:i?.96:-.96-2.8*(1-f)
+  const f=curve(dt/2),dx=!s.b?(s.act==='walk'?(f-.5)*3:0):i?.96:-.96-2.8*(1-f)
   const pop=i&&s.mode==='prank'&&dt>2&&dt<2.6?.34*sin((dt-2)*PI/.6):0
-  c.state={x:s.x+dx*cos(s.yaw),y:s.y+pop,z:s.z-dx*sin(s.yaw),a:s.yaw+(s.b?(i?-1:1)*PI/2:0),dist:f*2.8,action:s.act||(!i&&f<1?'walk':dt<2.8?'wave':s.mode==='meet'?'chat':'dance'),loc:'Town Green',visiting:true}
+  c.state={x:s.x+dx*cos(s.yaw),y:s.y+pop,z:s.z-dx*sin(s.yaw),a:s.yaw+(s.act==='walk'?PI/2:0)+(s.b?(i?-1:1)*PI/2:0),dist:f*2.8,action:(s.act==='walk'&&dt>2?'wave':s.act)||(!i&&f<1?'walk':dt<2.8?'wave':s.mode==='meet'?'chat':'dance'),loc:'Town Green',visiting:true}
  }
  s.bits?.children.forEach((obj,i)=>{
   const u=dt-2,a=i*2.4
@@ -146,5 +146,5 @@ window.replayLife=body=>{
  const a=guestKey.get(localKey)
  const [x,z]=xy(greenPlan.u,greenPlan.d)
  const [u,v]=coords(V(x,1,z));zoom(u,v,5)
- sceneVisit={a,id:localKey,mode:'moment',start:t,x,z,y:.772,yaw:greenPlan.yaw,act:body.startsWith('read')?'read':body.includes('tea')?'sip':body.includes('walk')?'walk':'dance'}
+ sceneVisit={a,id:localKey,mode:'moment',start:t,x,z,y:.772,yaw:greenPlan.yaw,act:body.startsWith('read')?'read':body.includes('tea')?'sip':body.includes('stroll')?'walk':'dance'}
 }
